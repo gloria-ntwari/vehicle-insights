@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Django
+db.sqlite3
+*.log
+local_settings.py
+media/
+
+# ML models & scalers
+*.pkl
+
+# Test/debug files
+test_map_fragment.txt
+test_map.html
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Misc
+*.pdf
+*.zip
+*.tar.gz
