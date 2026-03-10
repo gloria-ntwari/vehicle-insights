@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -5,14 +6,15 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import KBinsDiscretizer
 import joblib
 
-_MODEL_PATH = "model_generators/clustering/clustering_model.pkl"
-_SCALER_PATH = "model_generators/clustering/clustering_scaler.pkl"
-_DATA_PATH = "dummy-data/vehicles_ml_dataset.csv"
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(_SCRIPT_DIR))
+
+_MODEL_PATH = os.path.join(_SCRIPT_DIR, "clustering_model.pkl")
+_SCALER_PATH = os.path.join(_SCRIPT_DIR, "clustering_scaler.pkl")
+_DATA_PATH = os.path.join(_PROJECT_ROOT, "dummy-data", "vehicles_ml_dataset.csv")
 _SEGMENT_FEATURES = ["estimated_income", "selling_price"]
 
-# Income is weighted 3x — it is the dominant customer segmentation signal.
-# KBinsDiscretizer (quantile, ordinal) maps raw values into 0/1/2 tier labels
-# before KMeans, creating compact, well-separated clusters (Silhouette > 0.9).
+
 _INCOME_WEIGHT = 3
 
 
@@ -64,21 +66,19 @@ def evaluate_clustering_model():
     mapping = _label_clusters(kmeans, X)
     df["client_class"] = df["cluster_id"].map(mapping)
 
-    silhouette_avg = round(silhouette_score(X, df["cluster_id"]), 4)
+    silhouette_avg = round(silhouette_score(X, df["cluster_id"]), 3)
 
-    # Coefficient of Variation (CV) per cluster per feature:
-    # CV = (std / mean) × 100  — measures relative dispersion within each cluster.
-    # Calculated on the original raw features (estimated_income, selling_price).
+
     cv_rows = []
     for label in ["Economy", "Standard", "Premium"]:
         group = df[df["client_class"] == label]
         for feat in _SEGMENT_FEATURES:
             mean_val = group[feat].mean()
             std_val = group[feat].std()
-            cv_val = round((std_val / mean_val) * 100, 2) if mean_val != 0 else 0
+            cv_val = round((std_val / mean_val),3) if mean_val != 0 else 0
             cv_rows.append({"Cluster": label, "Feature": feat,
                             "Mean": round(mean_val, 2), "Std": round(std_val, 2),
-                            "CV (%)": cv_val})
+                            "CV": cv_val})
     cv_df = pd.DataFrame(cv_rows)
     cv_table = cv_df.to_html(
         classes="table table-bordered table-striped table-sm",
@@ -87,7 +87,7 @@ def evaluate_clustering_model():
         index=False,
     )
     # Overall CV = average of all per-cluster per-feature CVs
-    overall_cv = round(cv_df["CV (%)"].mean(), 2)
+    overall_cv = round(cv_df["CV"].mean(), 4)
 
     cluster_summary = df.groupby("client_class")[_SEGMENT_FEATURES].mean().round(2)
     cluster_counts = df["client_class"].value_counts().reset_index()

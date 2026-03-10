@@ -15,7 +15,7 @@
             <nav id="sidebarMenu"
                 class="col-md-3 col-lg-2 d-md-block bg-white border-end sticky-top vh-100 overflow-y-auto p-3">
                 <div class="mb-4 ps-2 border-bottom pb-3">
-                    <h5 class="text-primary fw-bold mb-0">Vehicle ML</h5>
+                    <h5 class="text-success fw-bold mb-0">Vehicle ML</h5>
                     <small class="text-muted">Clustering Analysis</small>
                 </div>
                 <div id="data_exploration-nav" class="nav nav-pills flex-column">
@@ -42,7 +42,7 @@
                     <div class="row g-4">
                         <div class="col-lg-7">
                             <div class="card shadow-sm border-0 h-100">
-                                <div class="card-header bg-primary text-white py-3">
+                                <div class="card-header bg-success text-white py-3">
                                     <h6 class="mb-0 fw-bold">Input Specifications</h6>
                                 </div>
                                 <div class="card-body p-4">
@@ -71,7 +71,7 @@
                                             </div>
                                             <div class="col-12 mt-4">
                                                 <button type="submit"
-                                                    class="btn btn-primary w-100 fw-bold py-2 shadow-sm">Run Combined
+                                                    class="btn btn-success w-100 fw-bold py-2 shadow-sm">Run Combined
                                                     Inference</button>
                                             </div>
                                         </div>
@@ -89,13 +89,13 @@
                                     {% if price %}
                                     <div class="mb-4">
                                         <small class="text-muted text-uppercase fw-bold ls-wide">Estimated Value</small>
-                                        <h2 class="display-4 fw-bold text-primary mb-0">${{ price|floatformat:2 }}</h2>
+                                        <h2 class="display-4 fw-bold text-success mb-0">${{ price|floatformat:2 }}</h2>
                                     </div>
                                     <hr class="w-75 my-3 opacity-10">
                                     <div class="mt-2">
                                         <small class="text-muted text-uppercase fw-bold ls-wide">Client Cluster</small>
                                         <div class="mt-2">
-                                            <span class="badge rounded-pill bg-success px-4 py-2 fs-6">
+                                            <span class="badge rounded-pill bg-danger px-4 py-2 fs-6">
                                                 {{ prediction|safe }}
                                             </span>
                                         </div>
@@ -116,19 +116,20 @@
 
                 <section id="evaluation-metrics" class="mb-5 pt-3">
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div
+                            class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <span class="fw-bold text-dark">Evaluation Metrics</span>
                             <div class="d-flex gap-2 flex-wrap">
-                                <span class="badge bg-primary px-3 py-2 fs-6">
+                                <span class="badge bg-success px-3 py-2 fs-6">
                                     Silhouette Score: {{ evaluations.silhouette|safe }}
                                 </span>
-                                <span class="badge bg-success px-3 py-2 fs-6">
-                                    Coefficient of Variation: {{ evaluations.cv|safe }}%
+                                <span class="badge bg-danger px-3 py-2 fs-6">
+                                    Coefficient of Variation: {{ evaluations.cv|safe }}
                                 </span>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="row g-3 mb-4">
+                            <!-- <div class="row g-3 mb-4">
                                 <div class="col-md-6">
                                     <div class="p-3 rounded bg-light border">
                                         <div class="small text-muted fw-semibold mb-1">Silhouette Score</div>
@@ -149,7 +150,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <div class="mb-4">
                                 <div class="fw-semibold mb-2 text-dark">CV Breakdown — Per Cluster & Feature</div>

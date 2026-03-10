@@ -37,7 +37,7 @@ def rwanda_map_chart(df):
         locations="district",
         featureidkey="properties.NAME_2",
         color="clients",
-        color_continuous_scale="Blues",
+        color_continuous_scale="Greens",
         title="Vehicle Clients per District — Rwanda"
     )
 

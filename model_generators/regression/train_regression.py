@@ -1,11 +1,15 @@
+import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score
 from sklearn.ensemble import RandomForestRegressor
 import joblib
 
-_MODEL_PATH = "model_generators/regression/regression_model.pkl"
-_DATA_PATH = "dummy-data/vehicles_ml_dataset.csv"
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(_SCRIPT_DIR))
+
+_MODEL_PATH = os.path.join(_SCRIPT_DIR, "regression_model.pkl")
+_DATA_PATH = os.path.join(_PROJECT_ROOT, "dummy-data", "vehicles_ml_dataset.csv")
 _FEATURES = ["year", "kilometers_driven", "seating_capacity", "estimated_income"]
 _TARGET = "selling_price"
 
