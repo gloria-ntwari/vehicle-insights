@@ -124,7 +124,10 @@
                                     Silhouette Score: {{ evaluations.silhouette|safe }}
                                 </span>
                                 <span class="badge bg-danger px-3 py-2 fs-6">
-                                    Coefficient of Variation: {{ evaluations.cv|safe }}
+                                    CV (Income): {{ evaluations.cv_income|safe }}
+                                </span>
+                                <span class="badge bg-danger px-3 py-2 fs-6">
+                                    CV (Price): {{ evaluations.cv_price|safe }}
                                 </span>
                             </div>
                         </div>

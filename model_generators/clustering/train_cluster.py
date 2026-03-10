@@ -22,9 +22,9 @@ def _build_features(df, scaler=None, fit=False):
     income = df["estimated_income"].to_numpy().reshape(-1, 1)
     price = df["selling_price"].to_numpy().reshape(-1, 1)
     if fit:
-        kbd_i = KBinsDiscretizer(n_bins=3, encode="ordinal", strategy="quantile",
+        kbd_i = KBinsDiscretizer(n_bins=5, encode="ordinal", strategy="quantile",
                                  quantile_method="averaged_inverted_cdf")
-        kbd_p = KBinsDiscretizer(n_bins=3, encode="ordinal", strategy="quantile",
+        kbd_p = KBinsDiscretizer(n_bins=5, encode="ordinal", strategy="quantile",
                                  quantile_method="averaged_inverted_cdf")
         income_b = kbd_i.fit_transform(income)
         price_b = kbd_p.fit_transform(price)
@@ -42,7 +42,12 @@ def _label_clusters(kmeans, X):
     sorted_idx = centers[:, 0].argsort()
     return {int(sorted_idx[0]): "Economy",
             int(sorted_idx[1]): "Standard",
-            int(sorted_idx[2]): "Premium"}
+            int(sorted_idx[2]): "Premium",
+            int(sorted_idx[3]): "Extra Premium",
+            int(sorted_idx[4]): "Luxury",
+        }
+            
+
 
 
 def predict_cluster(income_val, price_val):
@@ -70,7 +75,8 @@ def evaluate_clustering_model():
 
 
     cv_rows = []
-    for label in ["Economy", "Standard", "Premium"]:
+    labels = ["Economy", "Standard", "Premium", "Extra Premium", "Luxury"]
+    for label in labels:
         group = df[df["client_class"] == label]
         for feat in _SEGMENT_FEATURES:
             mean_val = group[feat].mean()
@@ -86,8 +92,8 @@ def evaluate_clustering_model():
         justify="center",
         index=False,
     )
-    # Overall CV = average of all per-cluster per-feature CVs
-    overall_cv = round(cv_df["CV"].mean(), 4)
+    cv_income = round(cv_df[cv_df["Feature"] == "estimated_income"]["CV"].mean(), 4)
+    cv_price = round(cv_df[cv_df["Feature"] == "selling_price"]["CV"].mean(), 4)
 
     cluster_summary = df.groupby("client_class")[_SEGMENT_FEATURES].mean().round(2)
     cluster_counts = df["client_class"].value_counts().reset_index()
@@ -97,7 +103,8 @@ def evaluate_clustering_model():
 
     return {
         "silhouette": silhouette_avg,
-        "cv": overall_cv,
+        "cv_income": cv_income,
+        "cv_price": cv_price,
         "cv_table": cv_table,
         "summary": cluster_summary.to_html(
             classes="table table-bordered table-striped table-sm",
@@ -117,7 +124,7 @@ def evaluate_clustering_model():
 if __name__ == "__main__":
     df = pd.read_csv(_DATA_PATH)
     X, scaler = _build_features(df, fit=True)
-    kmeans = KMeans(n_clusters=3, random_state=42, n_init=100)
+    kmeans = KMeans(n_clusters=5, random_state=42, n_init=100)
     df["cluster_id"] = kmeans.fit_predict(X)
     joblib.dump(kmeans, _MODEL_PATH)
     joblib.dump(scaler, _SCALER_PATH)
